@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#d9432f">
+<meta name="description" content="デリバリーナウ（虎）｜横浜のフードデリバリー。メニュー多数。とらカードでポイントが貯まる。">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🐯</text></svg>">
+<title>デリバリーナウ（虎）｜横浜のフードデリバリー</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap');
+:root{--bg:#fff9f2;--surface:#ffffff;--surface-alt:#f7ecdd;--text:#211a15;--dim:#7a6a5c;--border:#ead9c4;--accent:#d9432f;--accent-ink:#ffffff;--mustard:#e9a13b;--green:#3e7c4f;--radius:14px;--font-display:'M PLUS Rounded 1c','Hiragino Maru Gothic ProN',system-ui,sans-serif}
+@media (prefers-color-scheme: dark){:root{--bg:#171310;--surface:#241d18;--surface-alt:#2e251e;--text:#f5ead9;--dim:#b3a08c;--border:#453627;--accent:#e8573f;--mustard:#e9a13b;--green:#5da571}}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Hiragino Sans","Noto Sans JP",sans-serif;background:var(--bg);color:var(--text)}
+header{max-width:1024px;margin:0 auto;padding:20px 16px 8px}
+header h1{margin:0;font-family:var(--font-display);font-size:38px;font-weight:800;letter-spacing:-1px;background:linear-gradient(92deg,var(--accent) 20%,var(--mustard) 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+header p{margin:6px 0 0;font-size:14px;color:var(--dim);line-height:1.6}
+.banner{border-radius:10px;padding:10px 14px;font-weight:bold;font-size:14px;margin-top:10px;font-family:var(--font-display)}
+.banner.start{background:var(--surface-alt);color:var(--text)}
+.banner.coupon{background:var(--mustard);color:#211a15}
+.banner.closed{background:var(--accent);color:#fff}
+nav{position:sticky;top:0;z-index:30;background:var(--bg);min-height:60px;max-width:1024px;margin:0 auto;padding:8px 16px;display:flex;gap:8px;align-items:center}
+nav button{flex:0 0 auto}
+nav{overflow-x:auto;scrollbar-width:none}
+nav button.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.chips button{min-height:36px;padding:6px 12px;font-size:13px}
+main{max-width:1024px;margin:0 auto;padding:8px 16px 160px}
+.search{width:100%;padding:12px 18px;border:1px solid var(--border);border-radius:999px;font-size:15px;margin:6px 0 4px;background:var(--surface);color:var(--text)}
+.count{font-size:13px;color:var(--dim);margin:4px 2px 10px}
+.setbtn{width:100%;background:var(--mustard);color:#211a15;border-radius:16px;padding:16px 20px;font-family:var(--font-display);font-weight:800;font-size:16px;text-align:left;margin:8px 0 4px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,1fr)}}
+.shopcard{background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;cursor:pointer;text-align:left;padding:0;width:100%}
+.shopcard .thumb{height:96px;background:var(--surface-alt);display:flex;align-items:center;justify-content:center;font-family:var(--font-display);font-weight:800;font-size:26px;color:var(--accent)}
+@media(min-width:640px){.shopcard .thumb{height:112px}}
+.shopcard .body{padding:12px}
+.shopcard h3{margin:0 0 8px;font-size:16px;font-family:var(--font-display);font-weight:800}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.bdg{background:var(--surface-alt);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:bold}
+.bdg.dim{color:var(--dim)}
+.shopcard .rep{font-size:14px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:8px}
+section.panel{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:20px;margin:14px 0}
+.cat{font-weight:bold;font-family:var(--font-display);color:var(--text);margin:16px 0 6px;border-left:4px solid var(--accent);padding-left:8px}
+.item{display:flex;justify-content:space-between;align-items:center;padding:8px 4px;border-bottom:1px solid var(--border);gap:8px}
+.item .nm{font-size:14px}.item .ds{font-size:12px;color:var(--dim)}
+.item .pr{white-space:nowrap;font-weight:bold}
+.pop{background:var(--surface-alt);border-radius:999px;font-size:11px;padding:1px 8px;margin-left:6px;font-weight:bold}
+button{background:linear-gradient(135deg,#e8573f,var(--accent) 60%);color:var(--accent-ink);border:0;border-radius:999px;padding:8px 16px;font-size:14px;cursor:pointer;min-height:44px;font-family:var(--font-display);font-weight:700;box-shadow:0 4px 14px rgba(217,67,47,.22)}
+button.sub{background:var(--surface);color:var(--text);border:1px solid var(--border)}
+button.warn{background:var(--mustard);color:#211a15}
+button:disabled{background:#bbb;cursor:not-allowed}
+.cartbar{position:fixed;left:12px;right:12px;bottom:12px;max-width:1000px;margin:0 auto;background:var(--accent);color:#fff;border-radius:16px;padding:16px 20px;text-align:center;font-weight:bold;cursor:pointer;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:var(--font-display)}
+.drawer{position:fixed;inset:0;background:rgba(0,0,0,.5);display:none;z-index:60}
+.drawer .box{background:var(--bg);max-width:560px;margin:4vh auto;border-radius:16px;padding:16px;max-height:92vh;overflow:auto}
+input,textarea,select{width:100%;padding:14px 16px;border:1.5px solid var(--border);border-radius:14px;margin:4px 0 10px;font-size:16px;background:var(--surface);color:var(--text);box-shadow:inset 0 1px 3px rgba(60,35,10,.05);transition:border-color .2s ease,box-shadow .2s ease}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px rgba(217,67,47,.16)}
+input::placeholder,textarea::placeholder{color:var(--dim);opacity:.75}
+.fld{display:block;margin:2px 0}
+.fld>span{display:block;font-size:13px;font-weight:700;margin:8px 0 2px;font-family:var(--font-display)}
+.fld input,.fld select,.fld textarea{margin-top:2px}
+.search{padding:16px 20px;border-radius:999px;font-size:16px;box-shadow:0 4px 16px rgba(60,35,10,.08)}
+.row{display:flex;gap:8px}.row>*{flex:1}
+.tot{font-size:15px;line-height:1.9}.tot b{float:right}
+.hist{border-bottom:1px solid var(--border);padding:8px 0;font-size:14px}
+.tag{display:inline-block;background:var(--surface-alt);border-radius:999px;padding:1px 10px;font-size:12px;margin-right:6px;font-weight:bold}
+.chatlog{border:1px solid var(--border);border-radius:12px;padding:10px;height:220px;overflow:auto;background:var(--surface);font-size:14px}
+.chatlog .me{text-align:right;margin:6px 0}.chatlog .bot{margin:6px 0;color:var(--accent)}
+.hidden{display:none!important}
+
+.page{animation:fadein .25s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+button{transition:transform .08s ease,filter .15s ease}
+button:active{transform:scale(.97)}
+button:hover{filter:brightness(1.05)}
+.shopcard{transition:box-shadow .2s ease,transform .2s ease}
+.shopcard:hover{box-shadow:0 6px 18px rgba(60,35,10,.15);transform:translateY(-2px)}
+.couponstrip{background:var(--surface);border:1px dashed var(--mustard);border-radius:16px;padding:12px 16px;margin:10px 0;font-size:14px}
+.couponstrip .cp{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border)}
+.couponstrip .cp:last-child{border-bottom:0}
+
+details.faq{border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:8px 0;background:var(--surface)}
+details.faq summary{font-weight:bold;cursor:pointer;font-family:var(--font-display)}
+details.faq p{margin:8px 0 2px;font-size:14px;line-height:1.7}
+.payopt{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.payopt label{border:1px solid var(--border);border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;background:var(--surface)}
+.payopt input{width:auto;margin:0 6px 0 0}
+.confirmOverlay{position:fixed;inset:0;background:rgba(20,12,8,.72);z-index:80;display:flex;align-items:center;justify-content:center;padding:16px}
+.confirmBox{background:var(--bg);color:var(--text);border-radius:22px;max-width:520px;width:100%;padding:24px;text-align:center;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.countSlide{height:118px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.countNum{font-family:var(--font-display);font-size:96px;font-weight:800;line-height:1;color:var(--accent);display:block}
+.countNum.slide{animation:countslide .45s ease}
+@keyframes countslide{from{transform:translateX(70px);opacity:0}to{transform:translateX(0);opacity:1}}
+.confirmSummary{text-align:left;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:12px 14px;font-size:14px;line-height:1.8;margin:12px 0}
+
+.banner.cardb{background:var(--surface-alt);border:1px dashed var(--mustard)}
+.menuitem{display:flex;width:100%;align-items:center;gap:10px;text-align:left;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:14px 16px;margin:8px 0;font-size:16px}
+.menuitem span{color:var(--dim);font-size:13px;margin-left:auto}
+.cardhero{background:var(--surface-alt);border-radius:16px;padding:16px;margin-bottom:10px}
+.cardhero ul,.cardhero ol{margin:6px 0;padding-left:20px;line-height:1.8;font-size:14px}
+.steps{display:flex;gap:6px;align-items:center;font-size:13px;margin:8px 0;flex-wrap:wrap}
+.steps span{border:1px solid var(--border);border-radius:999px;padding:5px 12px;color:var(--dim)}
+.steps span.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.timeline{margin-top:12px;text-align:left}
+.tstep{display:flex;gap:10px;align-items:center;padding:7px 0;color:var(--dim)}
+.tstep .dot{font-size:14px}
+.tstep.done{color:var(--text)}
+.tstep.now{color:var(--accent);font-weight:bold}
+.eta{background:linear-gradient(135deg,#fdf0dd,#f7ecdd);border:1px solid var(--border);border-radius:16px;padding:16px;text-align:center;margin-bottom:12px}
+.eta .lbl{font-size:13px;font-weight:700;color:var(--dim);font-family:var(--font-display)}
+.eta .big{font-size:34px;font-weight:800;font-family:var(--font-display);color:var(--accent);line-height:1.25}
+.eta .sub{font-size:13px;color:var(--dim)}
+.favbtn{background:none;box-shadow:none;color:var(--mustard);font-size:22px;padding:4px 6px;min-height:0}
+
+.panel{box-shadow:0 6px 24px rgba(60,35,10,.06)}
+.shopcard .thumb{background:linear-gradient(135deg,#f6c177,#e9a13b);color:#fff;font-weight:800}
+.shopcard:nth-child(7n+2) .thumb{background:linear-gradient(135deg,#e8573f,#d9432f)}
+.shopcard:nth-child(7n+3) .thumb{background:linear-gradient(135deg,#5da571,#3e7c4f)}
+.shopcard:nth-child(7n+4) .thumb{background:linear-gradient(135deg,#e9a13b,#d97b2f)}
+.shopcard:nth-child(7n+5) .thumb{background:linear-gradient(135deg,#7a6a5c,#453627)}
+.shopcard:nth-child(7n+6) .thumb{background:linear-gradient(135deg,#d9432f,#a12c1e)}
+.shopcard:nth-child(7n+0) .thumb{background:linear-gradient(135deg,#e9a13b,#b3261e)}
+.cardhero{background:linear-gradient(135deg,#fdf0dd,#f7ecdd);border:1px solid var(--border)}
+h2{font-size:19px;margin:4px 0 10px;font-family:var(--font-display);font-weight:800}
+.small{font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<header>
+<h1>デリバリーナウ（虎）</h1>
+<p>横浜のフードデリバリーサービス。配達料は店舗ごとに異なり、会計額にサービス税・手数料（5%）が加算されます。営業時間 7:00〜20:00（ラスト注文 19:55）／配達エリア：横浜市内</p>
+<div class="banner start">本日サービス開始！（ラビットタイムの後継サービス）</div>
+<div class="banner closed hidden" id="maintBanner126">【大規模メンテナンス】12/6 9:00〜13:00はメンテナンスのため、注文の受付を確定することができません</div>
+<div class="banner coupon">初回クーポン：初回注文は5%引き</div>
+<div class="banner cardb hidden" id="cardBanner"></div>
+<div class="banner cardb hidden" id="pointsChip"></div>
+<div class="banner closed hidden" id="closedBanner">現在は受付時間外です（7:00〜20:00／ラスト注文 19:55）</div>
+</header>
+<nav aria-label="画面切り替え">
+<button id="navOrder" onclick="showPage('order')">注文する</button>
+<button class="sub" id="navTrack" onclick="showPage('track')">配達追跡</button>
+<button class="sub" id="navCard" onclick="showPage('card')">カード</button>
+<button class="sub" id="navBank" onclick="showPage('bank')">トラ銀行</button>
+<button class="sub" id="navSupport" onclick="showPage('support')">サポート</button>
+<button class="sub" style="margin-left:auto" onclick="openCart()">🛒 カート</button>
+</nav>
+<main>
+<div class="page" id="page-order">
+<input class="search" id="searchBox" type="search" placeholder="商品名・お店・カテゴリで検索">
+<div class="count" id="searchCount"></div>
+<button class="setbtn" onclick="showSets()">🍱 セットメニューを注文する <span id="setCount"></span> →</button>
+<div id="setList"></div>
+<button class="setbtn" style="background:var(--mustard)" onclick="showPage('card')">💳 とらカードを申し込む 審査制・注文の1%ポイント還元 →</button>
+<div id="couponStrip"></div>
+<div id="favSection"></div>
+<div id="searchResults"></div>
+
+<h2>店舗一覧</h2>
+<div class="grid" id="shopGrid"></div>
+<div id="shopDetail"></div>
+
+<section class="panel" id="notfound">
+<h2>お探しの店舗が見つからない場合</h2>
+<div class="row">
+<button onclick="showReq()">新店舗の増設の問い合わせをする</button>
+<button class="warn" onclick="showFree()">別の店舗の注文をする（自由注文）</button>
+</div>
+<p class="small">自由注文の送料は後ほどご連絡します。</p>
+<div id="reqForm" class="hidden">
+<input id="reqShop" placeholder="増やしてほしい店舗名">
+<textarea id="reqMsg" placeholder="ひとこと（任意）"></textarea>
+<button onclick="sendRequest()">問い合わせを送信</button>
+</div>
+<div id="freeForm" class="hidden">
+<input id="freeShop" placeholder="店舗名">
+<div id="freeItems"></div>
+<button class="sub" id="freeAdd" onclick="addFreeRow()">＋ 商品を追加</button>
+<p class="small" id="freeCount"></p>
+<input id="freeName" placeholder="お名前">
+<input id="freeZip" placeholder="郵便番号（例：220-0001）※横浜市内のみ配達">
+<input id="freeAddr" placeholder="お届け先住所">
+<input id="freeTel" placeholder="電話番号">
+<input id="freeMail" type="email" placeholder="メールアドレス（必須）">
+<button class="warn" onclick="placeFreeOrder()">自由注文を確定する（送料は後ほど連絡）</button>
+</div>
+</section>
+</div>
+<div class="page hidden" id="page-track">
+<section class="panel" id="trackPanel">
+<button class="sub" onclick="showPage('order')">← 注文に戻る</button>
+<h2>配達状況の追跡</h2>
+<div class="row"><input id="trackInput" inputmode="numeric" placeholder="注文番号（数字8桁）"><button onclick="track()">追跡する</button></div>
+<div id="trackResult"></div>
+<h2 style="margin-top:18px">注文履歴（この端末）</h2>
+<div id="history"></div>
+</section>
+</div>
+<div class="page hidden" id="page-card">
+<section class="panel" id="cardPanel">
+<div id="cardView-menu">
+<div class="cardhero"><h2 style="color:var(--accent)">💳 とらカード</h2>
+<ul><li>注文金額の1%がポイント還元（1pt=1円）</li><li>ポイントのみ／ポイント＋現金の併用ができます</li><li>発行は無料・審査制（営業時間内に有効化）</li><li>パスワードは数字4桁を自分で決めます</li></ul>
+<ol><li>申込した時点でカード番号が発行されます</li><li>担当が有効化するまでは「無効（審査中）」です</li><li>「カード番号を確認する」から名前＋パスワードでログインすると番号が表示されます</li></ol></div>
+<div id="cardActivatedBanner"></div>
+<h3 style="font-family:var(--font-display)">カード発行メニュー</h3>
+<div id="cardSavedSlot"></div>
+<div id="cardPendingSlot"></div>
+<button class="menuitem" onclick="showCardView('apply')">🪪 カード発行を申し込む<span>審査制・申込時点で番号発行</span>›</button>
+<button class="menuitem" onclick="showCardView('find')">🔢 カード番号を確認する<span>名前＋パスワードで番号表示</span>›</button>
+<button class="menuitem" onclick="showCardView('login')">🔑 カードログイン（番号がわかる方）<span>別のスマホで作ったカードを保存</span>›</button>
+</div>
+<div id="cardView-apply" class="hidden">
+<button class="sub" onclick="showCardView('menu')">← カード発行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">カード発行を申し込む</h3>
+<label class="fld"><span>お名前</span><input id="cardName" placeholder="例：山田 太郎"></label>
+<label class="fld"><span>パスワード（数字4桁・自分で決める）</span><input id="cardPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<label class="fld"><span>パスワード（確認）</span><input id="cardPass2" inputmode="numeric" maxlength="4" placeholder="もう一度入力"></label>
+<button style="width:100%" onclick="applyCard()">申し込む</button>
+<div id="applyResult" style="margin-top:10px"></div>
+</div>
+<div id="cardView-find" class="hidden">
+<button class="sub" onclick="showCardView('menu')">← カード発行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">カード番号を確認する</h3>
+<p class="small">カード番号は申込時点で発行済みです。申込時の名前とパスワードを入れると表示されます。有効化されていれば、そのままこのスマホに保存されます。</p>
+<label class="fld"><span>お名前</span><input id="findName" placeholder="申込時のお名前"></label>
+<label class="fld"><span>パスワード</span><input id="findPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<button style="width:100%" onclick="findCard()">ログインしてカード番号を見る</button>
+<div id="findResult" style="margin-top:10px"></div>
+</div>
+<div id="cardView-login" class="hidden">
+<button class="sub" onclick="showCardView('menu')">← カード発行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">カードログイン</h3>
+<p class="small">別のスマホで作ったカードを、このスマホに保存するための画面です。カード番号（ハイフンなし）・名前・パスワードを入力してください。</p>
+<label class="fld"><span>カード番号</span><input id="loginNum" inputmode="numeric" placeholder="16桁・ハイフンなし"></label>
+<label class="fld"><span>お名前</span><input id="loginName" placeholder="申込時のお名前"></label>
+<label class="fld"><span>パスワード</span><input id="loginPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<button style="width:100%" onclick="loginCard()">ログインして保存する</button>
+<div id="loginResult" style="margin-top:10px"></div>
+</div>
+<div id="cardView-saved" class="hidden">
+<button class="sub" onclick="showCardView('menu')">← カード発行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">このスマホに保存中のカード</h3>
+<div id="savedInfo"></div>
+<button style="width:100%" onclick="refreshCard()">ポイントを確認</button>
+<button class="sub" style="width:100%;margin-top:8px" id="unsaveBtn" onclick="unsaveCard()">保存を取り消す</button>
+<button class="sub" style="width:100%;margin-top:8px" onclick="showCardView('apply')">別のカードを新しく申し込む</button>
+</div>
+<div id="cardView-pending" class="hidden">
+<button class="sub" onclick="showCardView('menu')">← カード発行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">申込済みのカード</h3>
+<div id="pendingInfo"></div>
+<button style="width:100%" onclick="checkPending()">カードの状態を確認する</button>
+<p class="small" id="pendingMsg"></p>
+<button class="sub" style="width:100%;margin-top:8px" onclick="clearPending()">このスマホの申込情報を消す（申込自体は取り消されません）</button>
+</div>
+</section>
+</div>
+<div class="page hidden" id="page-bank">
+<section class="panel" id="bankPanel">
+<div id="bankView-menu">
+<div class="cardhero"><h2 style="color:var(--accent)">🏦 トラ銀行</h2>
+<ul><li>審査制の口座サービスです（申込時点で口座番号を発行）</li><li>最初のチャージは50円から</li><li>入金は営業所へ現金を持ち込む方式です</li><li>🎉 キャンペーン：新規口座開設＋100円以上の入金＋3日経過で、入金額の50%をキャッシュバック！（100円入金なら50円戻ります）</li></ul>
+<ol><li>申込フォームから口座開設を申し込む（名前・年齢・住所）</li><li>審査が通ると口座が「有効」になります</li><li>営業所へ現金を持ち込んで入金すると残高に反映されます</li></ol></div>
+<div id="bankActivatedBanner"></div>
+<h3 style="font-family:var(--font-display)">トラ銀行メニュー</h3>
+<div id="bankSavedSlot"></div>
+<div id="bankPendingSlot"></div>
+<button class="menuitem" onclick="showBankView('apply')">🏦 口座開設を申し込む<span>審査制・申込時点で口座番号発行</span>›</button>
+<button class="menuitem" onclick="showBankView('find')">💰 残高・口座を確認する<span>名前＋パスワードで表示</span>›</button>
+<button class="menuitem" onclick="showBankView('login')">🔑 口座ログイン（番号がわかる方）<span>別のスマホの口座を保存</span>›</button>
+</div>
+<div id="bankView-apply" class="hidden">
+<button class="sub" onclick="showBankView('menu')">← トラ銀行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">口座開設を申し込む</h3>
+<label class="fld"><span>お名前</span><input id="bankName" placeholder="例：山田 太郎"></label>
+<label class="fld"><span>年齢</span><input id="bankAge" inputmode="numeric" placeholder="例：20"></label>
+<label class="fld"><span>住所</span><input id="bankAddr" placeholder="例：横浜市中区〇〇 1-2-3"></label>
+<label class="fld"><span>最初のチャージ希望額（50円から）</span><input id="bankFirst" inputmode="numeric" placeholder="例：100"></label>
+<label class="fld"><span>パスワード（数字4桁・自分で決める）</span><input id="bankPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<label class="fld"><span>パスワード（確認）</span><input id="bankPass2" inputmode="numeric" maxlength="4" placeholder="もう一度入力"></label>
+<button style="width:100%" onclick="applyBank()">申し込む</button>
+<div id="bankApplyResult" style="margin-top:10px"></div>
+</div>
+<div id="bankView-find" class="hidden">
+<button class="sub" onclick="showBankView('menu')">← トラ銀行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">残高・口座を確認する</h3>
+<p class="small">申込時の名前とパスワードを入れると、口座番号・状態・残高が表示されます。有効化されていれば、そのままこのスマホに保存されます。</p>
+<label class="fld"><span>お名前</span><input id="bankFindName" placeholder="申込時のお名前"></label>
+<label class="fld"><span>パスワード</span><input id="bankFindPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<button style="width:100%" onclick="findBank()">確認する</button>
+<div id="bankFindResult" style="margin-top:10px"></div>
+</div>
+<div id="bankView-login" class="hidden">
+<button class="sub" onclick="showBankView('menu')">← トラ銀行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">口座ログイン</h3>
+<p class="small">別のスマホで作った口座を、このスマホに保存するための画面です。</p>
+<label class="fld"><span>口座番号</span><input id="bankLoginNum" inputmode="numeric" placeholder="10桁・ハイフンなし"></label>
+<label class="fld"><span>お名前</span><input id="bankLoginName" placeholder="申込時のお名前"></label>
+<label class="fld"><span>パスワード</span><input id="bankLoginPass" inputmode="numeric" maxlength="4" placeholder="数字4桁"></label>
+<button style="width:100%" onclick="loginBank()">ログインして保存する</button>
+<div id="bankLoginResult" style="margin-top:10px"></div>
+</div>
+<div id="bankView-saved" class="hidden">
+<button class="sub" onclick="showBankView('menu')">← トラ銀行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">このスマホに保存中の口座</h3>
+<div id="bankSavedInfo"></div>
+<button style="width:100%" onclick="refreshBank()">残高を確認</button>
+<button class="sub" style="width:100%;margin-top:8px" id="bankUnsaveBtn" onclick="unsaveBank()">保存を取り消す</button>
+</div>
+<div id="bankView-pending" class="hidden">
+<button class="sub" onclick="showBankView('menu')">← トラ銀行メニューに戻る</button>
+<h3 style="font-family:var(--font-display)">申込済みの口座</h3>
+<div id="bankPendingInfo"></div>
+<button style="width:100%" onclick="checkBankPending()">口座の状態を確認する</button>
+<p class="small" id="bankPendingMsg"></p>
+<button class="sub" style="width:100%;margin-top:8px" onclick="clearBankPending()">このスマホの申込情報を消す（申込自体は取り消されません）</button>
+</div>
+</section>
+</div>
+
+<div class="page hidden" id="page-support">
+<section class="panel" id="supportPanel">
+<button class="sub" onclick="showPage('order')">← 注文に戻る</button>
+<h2>サポート</h2>
+<div class="chatlog" id="chatlog"><div class="bot">デリバリーナウ（虎）サポートです。送料・営業時間・クーポン・追跡・支払い・カードのことなど、お気軽にどうぞ。下の「よくある質問」も見てみてください。</div></div>
+<div class="row"><input id="chatInput" placeholder="質問を入力"><button onclick="askBot()">送信</button></div>
+<div class="chips"><button class="sub" onclick="askBotQuick('注文の仕方は？')">注文の仕方は？</button><button class="sub" onclick="askBotQuick('とらカードのポイントは？')">とらカードのポイントは？</button><button class="sub" onclick="askBotQuick('クーポンはある？')">クーポンはある？</button><button class="sub" onclick="askBotQuick('配達料はいくら？')">配達料はいくら？</button><button class="sub" onclick="askBotQuick('キャンセルしたい')">キャンセルしたい</button><button class="sub" onclick="askBotQuick('注文が届かない')">注文が届かない</button></div>
+<h3 style="font-family:var(--font-display);margin-top:18px">よくある質問</h3>
+<details class="faq"><summary>注文の仕方は？</summary><p>①「注文」でお店を選び、商品をカートに追加 ②下の赤い「カートを見る」をタップ ③郵便番号・名前・住所・電話・メールを入力 ④「注文を確定する」をタップ。注文が確定してTEAMへ送信されます。その後、確定画面のカウントダウンが終わると自動で追跡画面へ移ります。注文番号（数字8桁）が表示されるので、追跡に使えます。</p></details>
+<details class="faq"><summary>とらカードのポイントは？</summary><p>「カード」画面から申込できます（名前＋数字4桁のパスワード）。申込時は「無効」で、運営の審査で「有効」になると使えます。注文ごとに合計の1%がポイントで貯まり、1pt=1円でお会計に使えます。</p></details>
+<details class="faq"><summary>クーポンはある？</summary><p>初回注文は5%引き（自動適用）。それ以外に運営が発行したクーポンがあるときは、サイトを開いた瞬間に「🎟 使えるクーポン」に配布されます。コードをもらった人はカートの「クーポンコードを入力」からも使えます。初回クーポンとは併用ではなく、大きい方の割引が適用されます。</p></details>
+<details class="faq"><summary>配達料はいくら？</summary><p>店舗ごとに違います：ケンタッキー¥366／マクドナルド¥233／ロータス根岸¥199／ファーストキッチン¥550／すき家¥419／吉野家¥399／バーガーキング¥431。自由注文の送料は後ほどご連絡します。ほかにサービス手数料5%がかかります。</p></details>
+<details class="faq"><summary>キャンセルしたい</summary><p>キャンセルは配達開始前まで受け付けます。下のお問い合わせフォームから「注文番号・名前・キャンセル希望」と送ってください（カテゴリで「注文キャンセル」を選ぶと早いです）。配達開始後のキャンセルはできません。</p></details>
+<details class="faq"><summary>注文が届かない・追跡したい</summary><p>「追跡」画面に注文番号（数字8桁）を入れると配達状況が確認できます。状態は運営がシートに記入するので、反映まで少し時間がかかることがあります。番号を忘れた場合は、下のお問い合わせフォームから名前・注文内容と一緒にご連絡ください。</p></details>
+<p class="small">解決しない場合はこちら：</p>
+<select id="supCat"><option>注文について</option><option>注文キャンセル</option><option>商品・配達のトラブル</option><option>支払い・決済</option><option>とらカード・ポイント</option><option>クーポン</option><option>領収書</option><option>その他</option></select>
+<label class="fld"><span>注文番号（あれば）</span><input id="supOrder" placeholder="数字8桁"></label>
+<label class="fld"><span>お名前</span><input id="supName" placeholder="例：山田 太郎"></label>
+<label class="fld"><span>メールアドレス（必須）</span><input id="supMail" type="email" placeholder="例：you@example.jp"></label>
+<label class="fld"><span>お問い合わせ内容</span><textarea id="supMsg" placeholder="お困りの内容を書いてください"></textarea></label>
+<button class="sub" onclick="sendSupport()">問い合わせを送信</button>
+</section>
+</div>
+</main>
+
+<div class="cartbar" id="cartbar" onclick="openCart()">カートを見る（0点）</div>
+<div class="confirmOverlay hidden" id="confirmOverlay" role="dialog" aria-modal="true" aria-label="注文確定カウントダウン">
+<div class="confirmBox">
+<h2 id="confirmTitle">注文確定</h2>
+<div class="countSlide"><span class="countNum slide" id="countNum">10</span></div>
+<p class="small" id="confirmLead">TEAMに注文を送信済です。</p>
+<div class="confirmSummary" id="confirmSummary"></div>
+<button id="confirmBtn" style="width:100%" onclick="goTrackFromConfirm()">追跡する</button>
+<button class="sub" id="confirmCancelBtn" style="width:100%;margin-top:8px" onclick="closeConfirmOverlay()">閉じる</button>
+<button class="hidden" id="confirmTrackBtn" style="width:100%" onclick="goTrackFromConfirm()">追跡する</button>
+<p class="small" id="confirmStatus"></p>
+</div>
+</div>
+<div class="confirmOverlay hidden" id="setModal" role="dialog" aria-modal="true" aria-label="セット内容の選択"><div class="confirmBox" style="text-align:left"><h2 id="setModalTitle" style="margin-top:0">セット内容を選ぶ</h2><div id="setModalBody"></div><div class="row" style="margin-top:14px"><button class="sub" onclick="closeSetModal()">やめる</button><button onclick="confirmSet()">この内容でカートに入れる</button></div></div></div>
+<div class="drawer" id="drawer"><div class="box">
+<h2>カート・お会計</h2>
+<div class="steps"><span id="stepInd1" class="on">1 カート</span>→<span id="stepInd2">2 お届け先・支払い</span>→<span>3 完了</span></div>
+<div id="cartStep1">
+<div id="cartItems"></div>
+<div class="tot" id="cartTotal"></div><div id="pointsBox" style="margin-top:10px"></div><div class="row" style="margin-top:10px"><input id="couponCodeInput" placeholder="クーポンコードを入力"><button class="sub" onclick="applyCouponCode()">クーポンを使う</button></div>
+<button class="warn" style="width:100%" onclick="goCartStep(2)">お届け先の入力へ →</button>
+<button class="sub" style="width:100%;margin-top:8px" onclick="closeCart()">閉じる</button>
+</div>
+<div id="cartStep2" class="hidden">
+<div style="margin:8px 0"><b style="font-family:var(--font-display)">支払い方法</b><div class="payopt">
+<label><input type="radio" name="pay" value="代金引換（現金）" checked>代金引換（現金）</label>
+<label><input type="radio" name="pay" value="銀行振込">銀行振込</label>
+<label><input type="radio" name="pay" value="クレジットカード（決済リンク）">クレジットカード</label>
+<label><input type="radio" name="pay" value="PayPay（決済案内）">PayPay</label>
+<label><input type="radio" name="pay" value="ポイント＋現金">ポイント＋現金</label>
+</div><p class="small">クレジットカード・PayPayは、注文後に運営からメールで安全な決済案内を送ります。このページにカード番号を入力することはありません。銀行振込の振込先も注文後にご連絡します。ポイントは保存中のとらカードから自動で使えます（パスワード入力は不要です）。</p></div>
+<label class="fld"><span>郵便番号（横浜市内のみ配達）</span><input id="coZip" placeholder="例：220-0001"></label>
+<label class="fld"><span>お名前</span><input id="coName" placeholder="例：山田 太郎"></label>
+<label class="fld"><span>お届け先住所</span><input id="coAddr" placeholder="例：中区〇〇 1-2-3"></label>
+<label class="fld"><span>電話番号</span><input id="coTel" placeholder="例：090-0000-0000"></label>
+<label class="fld"><span>メールアドレス（必須）</span><input id="coMail" type="email" placeholder="例：you@example.jp"></label>
+<label class="fld"><span>備考（置き配・アレルギーなど）</span><textarea id="coNote" placeholder="例：玄関前に置き配でお願いします"></textarea></label>
+<p class="small">お届け先はこの端末に保存され、次回から自動で入ります。<button class="sub" onclick="clearAddr()">保存したお届け先を消す</button></p>
+<button class="warn" style="width:100%" onclick="placeOrder()">注文を確定する</button>
+<button class="sub" style="width:100%;margin-top:8px" onclick="goCartStep(1)">← カートに戻る</button>
+</div>
+</div></div>
+
+<script>
+"use strict";
+// ★注意：このWebhook URLはファイル内に直接書かれています。GitHubの公開リポジトリに置くと誰でも見られます。公開する場合は必ず非公開リポジトリか、URLを差し替えてください。
+const DISCORD_WEBHOOK_URL = "https://discord.com/api/webhooks/1578382588970795059/7Io5kfjpc7g58F4bTTZRepgG_A8KiP1KYj-dWVxCHuDEKXl7yFSHNIZSkZToiw6zEwyg";
+const SHEET_ID = "1rSgIQ3AyVOMikszwxnIORqmO_7NoooeMEkMX2AtlZR8";
+const GAS_URL = "https://script.google.com/macros/s/AKfycbwCzoc1AGuH7Thpk9D83yeWaAG7gum570s7DU-frpnBUXm60OQdQmXHLJk73ubHjaWy/exec";
+let PRODUCTS = [];
+let FEES = {};
+const CFG = {openHour:7,closeHour:20,lastOrderBeforeMin:5,servicePct:5,firstCouponPct:5,autoCancelMin:40,lsizeFee:100,defaultFee:400};
+const STATUSES = {1:"注文確定　配達員処理中",2:"注文中　配達員が商品の受け取り中",3:"配達中　配達員がお客様の元へ商品を到着中",4:"配達済み"};
+let cart = JSON.parse(localStorage.getItem("hamaguru_cart")||"[]").map(e=>typeof e==="number"?{i:e}:e).filter(e=>e&&typeof e.i==="number");
+function cartPrice(e){return PRODUCTS[e.i].price+(e.up?CFG.lsizeFee:0)}
+function cartLabel(e){const o=[];if(e.side)o.push("サイド："+e.side);if(e.drink)o.push("ドリンク："+e.drink);if(e.up)o.push("Lサイズ（+"+CFG.lsizeFee+"円）");return o.length?PRODUCTS[e.i].name+"（"+o.join("／")+"）":PRODUCTS[e.i].name}
+function yen(n){return "¥"+n.toLocaleString()}
+function saveCart(){localStorage.setItem("hamaguru_cart",JSON.stringify(cart));renderCartBar()}
+function inMaint(){const n=new Date();const s=new Date(2026,11,6,9,0),e=new Date(2026,11,6,13,0);return n>=s&&n<e}
+function isOpen(){const d=new Date();const m=d.getHours()*60+d.getMinutes();return m>=CFG.openHour*60&&m<CFG.closeHour*60-CFG.lastOrderBeforeMin}
+function shopRep(s){const ps=PRODUCTS.filter(p=>p.shop===s);return ps.find(p=>p.pop)||ps[0]}
+function feeOf(s){return FEES[s]!=null?FEES[s]:CFG.defaultFee}
+function renderShops(){if(!PRODUCTS.length){document.getElementById("shopGrid").innerHTML="<p>メニューを読み込み中…</p>";return}const shops=[...Object.keys(FEES),...new Set(PRODUCTS.map(p=>p.shop))].filter((v,i,a)=>a.indexOf(v)===i&&PRODUCTS.some(p=>p.shop===v));document.getElementById("shopGrid").innerHTML=shops.map(s=>{const r=shopRep(s);const n=PRODUCTS.filter(p=>p.shop===s).length;return `<button class="shopcard" onclick="openShop('${s}')"><div class="thumb">${s}</div><div class="body"><h3>${s}</h3><div class="badges"><span class="bdg">配達料 ${yen(feeOf(s))}</span><span class="bdg dim">${n}品</span></div><div class="rep">人気：${r?r.name+" "+yen(r.price):""}</div></div></button>`}).join("");const sc=PRODUCTS.filter(p=>p.cat.includes("セット")).length;document.getElementById("setCount").textContent="全"+sc+"品"}
+function showSets(){const sets=PRODUCTS.filter(p=>p.cat.includes("セット"));document.getElementById("setList").innerHTML=`<section class="panel"><button class="sub" onclick="document.getElementById('setList').innerHTML=''">← 閉じる</button><h2>セットメニュー（全${sets.length}品）</h2>`+sets.map(p=>itemRow(p)).join("")+"</section>";document.getElementById("setList").scrollIntoView({behavior:"smooth"})}
+function closeShop(){document.getElementById("shopDetail").innerHTML="";document.getElementById("shopGrid").scrollIntoView({behavior:"smooth"})}
+function openShop(s){const ps=PRODUCTS.filter(p=>p.shop===s);const cats=[...new Set(ps.map(p=>p.cat))];let h=`<section class="panel"><button class="sub" onclick="closeShop()">← お店一覧に戻る</button><h2>${s}（送料 ${yen(feeOf(s))}）</h2>`;const sets=ps.filter(p=>p.cat.includes("セット"));if(sets.length)h+=`<button class="warn" onclick="document.getElementById('cat-セット-${s}').scrollIntoView({behavior:'smooth'})">セットメニューを注文する</button>`;h+=`<div style="margin:10px 0;display:flex;gap:6px;flex-wrap:wrap">`+cats.map(c=>`<button class="sub" onclick="document.getElementById('cat-${c}-${s}').scrollIntoView({behavior:'smooth'})">${c}</button>`).join("")+`</div>`;for(const c of cats){h+=`<div class="cat" id="cat-${c}-${s}">${c}</div>`+ps.filter(p=>p.cat===c).map((p,i)=>itemRow(p)).join("")}h+=`<button class="sub" style="margin-top:12px" onclick="closeShop()">← お店一覧に戻る</button></section>`;document.getElementById("shopDetail").innerHTML=h;document.getElementById("shopDetail").scrollIntoView({behavior:"smooth"})}
+function itemRow(p){const idx=PRODUCTS.indexOf(p);return `<div class="item"><button class="favbtn" data-favidx="${idx}" onclick="toggleFav(${idx})" title="お気に入り">${isFav(p)?"★":"☆"}</button><div><span class="nm">${p.name}</span>${p.pop?'<span class="pop">人気</span>':""}<div class="ds">${p.desc}</div></div><div class="pr">${yen(p.price)}</div><button onclick="addCart(${idx})">カートに追加</button></div>`}
+
+// お気に入り（ローカルストレージ）
+function favKey(p){return p.shop+"|"+p.name}
+function favList(){return JSON.parse(localStorage.getItem("hamaguru_favs")||"[]")}
+function isFav(p){return favList().includes(favKey(p))}
+function toggleFav(idx){const p=PRODUCTS[idx];const k=favKey(p);let f=favList();f=f.includes(k)?f.filter(x=>x!==k):[...f,k];localStorage.setItem("hamaguru_favs",JSON.stringify(f));document.querySelectorAll(".favbtn").forEach(b=>{const q=PRODUCTS[Number(b.dataset.favidx)];if(q)b.textContent=isFav(q)?"★":"☆"});renderFavs()}
+function renderFavs(){const box=document.getElementById("favSection");if(!box)return;const f=favList();const ps=PRODUCTS.filter(p=>f.includes(favKey(p)));box.innerHTML=ps.length?`<section class="panel"><h2>★ お気に入り（${ps.length}品）</h2>`+ps.map(itemRow).join("")+"</section>":""}
+function isSetItem(p){return p.cat.includes("セット")||p.name.includes("セット")}
+const SIDE_KW=["サイド","ポテト","ナゲット","サラダ","味噌汁","みそ汁","おしんこ","唐揚げ","コールスロー","ビスケット","アップルパイ","ハッシュド","チキンクリスプ","枝豆","コーン"];
+const DRINK_KW=["ドリンク","コーラ","ジュース","コーヒー","ティー","シェイク","お茶","ソーダ","レモネード","ミルク","ラテ","カフェ","スプライト","ファンタ","メロンソーダ"];
+function setOptions(shop,kws){const seen=new Set();return PRODUCTS.filter(p=>p.shop===shop&&!isSetItem(p)&&kws.some(k=>p.cat.includes(k)||p.name.includes(k))).filter(p=>{if(seen.has(p.name))return false;seen.add(p.name);return true}).slice(0,14)}
+let pendingSet=null;
+function addCart(i){const p=PRODUCTS[i];if(isSetItem(p)){openSetModal(i);return}cart.push({i});saveCart();alert("カートに追加しました")}
+function openSetModal(i){const p=PRODUCTS[i];pendingSet=i;const sides=setOptions(p.shop,SIDE_KW),drinks=setOptions(p.shop,DRINK_KW);
+ const sel=(id,label,opts,defKw)=>opts.length?`<label class="fld"><span>${label}</span><select id="${id}">`+opts.map(o=>`<option value="${o.name}"${defKw&&o.name.includes(defKw)?" selected":""}>${o.name}</option>`).join("")+"</select></label>":"";
+ document.getElementById("setModalTitle").textContent=p.name+"（"+p.shop+"）";
+ document.getElementById("setModalBody").innerHTML=`<p class="sm">セットのサイドとドリンクを選んでください。価格はセット料金 ${yen(p.price)} に含まれます。</p>`
+  +sel("setSide","サイド",sides,"ポテト")+sel("setDrink","ドリンク",drinks,"コーラ")
+  +`<label class="fld" style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="setUp" style="width:22px;height:22px"><span>サイド＋ドリンクをLサイズにする（+${CFG.lsizeFee}円）</span></label>`;
+ document.getElementById("setModal").classList.remove("hidden")}
+function closeSetModal(){document.getElementById("setModal").classList.add("hidden");pendingSet=null}
+function confirmSet(){if(pendingSet==null)return;const g=id=>document.getElementById(id);const e={i:pendingSet};
+ if(g("setSide"))e.side=g("setSide").value;if(g("setDrink"))e.drink=g("setDrink").value;if(g("setUp")&&g("setUp").checked)e.up=true;
+ cart.push(e);saveCart();closeSetModal();alert("カートに追加しました")}
+function dupCart(k){cart.push({...cart[k]});saveCart();renderCart()}
+function renderCartBar(){const c=calc();document.getElementById("cartbar").textContent=cart.length?`🛒 カートを見る（${cart.length}点）　合計 ${yen(c.total)}`:"🛒 カートを見る（0点）"}
+function openCart(){renderCart();document.getElementById("drawer").style.display="block";goCartStep(1)}
+function goCartStep(n){if(n===2&&!cart.length)return alert("カートが空です");document.getElementById("cartStep1").classList.toggle("hidden",n!==1);document.getElementById("cartStep2").classList.toggle("hidden",n!==2);document.getElementById("stepInd1").classList.toggle("on",n===1);document.getElementById("stepInd2").classList.toggle("on",n===2);if(n===1)renderCart()}
+function closeCart(){document.getElementById("drawer").style.display="none"}
+function calc(){const sub=cart.reduce((a,e)=>a+cartPrice(e),0);const shops=[...new Set(cart.map(e=>PRODUCTS[e.i].shop))];const fee=shops.reduce((a,s)=>a+feeOf(s),0);const svc0=sub+fee;let disc=0;let discRate=0;if(!localStorage.getItem("hamaguru_ordered")&&sub>0)discRate=CFG.firstCouponPct;if(appliedCoupon&&sub>0)discRate=Math.max(discRate,appliedCoupon.pct);if(discRate>0)disc=Math.floor(svc0*discRate/100);const svc=Math.floor((svc0-disc)*CFG.servicePct/100);return{sub,fee,disc,svc,total:svc0-disc+svc}}
+function renderCart(){const box=document.getElementById("cartItems");if(!cart.length){box.innerHTML="<p>カートは空です</p>"}else{box.innerHTML=cart.map((e,k)=>`<div class="item"><div>${cartLabel(e)}（${PRODUCTS[e.i].shop}）</div><div class="pr">${yen(cartPrice(e))}</div><button class="sub" style="width:44px;height:44px;border-radius:50%;padding:0" onclick="rmCart(${k})">−</button><button style="width:44px;height:44px;border-radius:50%;padding:0" onclick="dupCart(${k})">＋</button></div>`).join("")}const c=calc();if(pointsUse>c.total)pointsUse=c.total;const pb=document.getElementById("pointsBox");const saved=JSON.parse(localStorage.getItem("hamaguru_card")||"null");if(saved&&saved.status==="有効"){pb.innerHTML=`<b>とらカード ポイント：${saved.points}pt</b>（1pt=1円）<div class="row"><input id="pointsInput" type="number" min="0" max="${saved.points}" value="${pointsUse||""}" placeholder="使うポイント数"><button class="sub" onclick="setPointsUse()">ポイントを使う</button></div>`}else{pb.innerHTML="";pointsUse=0}document.getElementById("cartTotal").innerHTML=`小計<b>${yen(c.sub)}</b><br>配達料<b>${yen(c.fee)}</b><br>${appliedCoupon&&(!(!localStorage.getItem("hamaguru_ordered"))||appliedCoupon.pct>=5)?"クーポン（"+appliedCoupon.code+"・"+appliedCoupon.pct+"%引き）":"初回クーポン5%引き"}<b>-${yen(c.disc)}</b><br>サービス手数料5%<b>${yen(c.svc)}</b><br>ポイント利用<b>-${yen(pointsUse)}</b><br>合計<b>${yen(c.total-pointsUse)}</b>`}
+function rmCart(k){cart.splice(k,1);saveCart();renderCart()}
+function zipOk(z){const m=z.replace("-","");if(!/^\d{7}$/.test(m))return false;const p=parseInt(m.slice(0,3),10);return p>=220&&p<=259}
+async function notify(text){try{await fetch(DISCORD_WEBHOOK_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content:text})})}catch(e){}}
+function newNumber(){return String(Math.floor(10000000+Math.random()*90000000))}
+function saveHistory(o){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");h.unshift(o);localStorage.setItem("hamaguru_history",JSON.stringify(h));renderHistory()}
+let lastOrderNum="",confirmTimer=null,confirmLeft=10;
+
+// お届け先の保存（ローカルストレージ）
+function saveAddr(){localStorage.setItem("hamaguru_addr",JSON.stringify({zip:document.getElementById("coZip").value,name:document.getElementById("coName").value,addr:document.getElementById("coAddr").value,tel:document.getElementById("coTel").value,mail:document.getElementById("coMail").value}))}
+function fillAddr(){const a=JSON.parse(localStorage.getItem("hamaguru_addr")||"null");if(!a)return;const set=(id,v)=>{const el=document.getElementById(id);if(el&&!el.value)el.value=v||""};set("coZip",a.zip);set("coName",a.name);set("coAddr",a.addr);set("coTel",a.tel);set("coMail",a.mail)}
+function clearAddr(){localStorage.removeItem("hamaguru_addr");["coZip","coName","coAddr","coTel","coMail"].forEach(id=>document.getElementById(id).value="");alert("保存したお届け先を消しました")}
+async function placeOrder(){if(inMaint())return alert("現在メンテナンス中です（12/6 9:00〜13:00）。注文の受付を確定することができません");if(!isOpen())return alert("現在は受付時間外です（7:00〜20:00、ラスト注文19:55）");if(!cart.length)return alert("カートが空です");const zip=document.getElementById("coZip").value;if(!zipOk(zip))return alert("配達エリアは横浜市内のみです。郵便番号を確認してください");const name=document.getElementById("coName").value.trim(),addr=document.getElementById("coAddr").value.trim(),tel=document.getElementById("coTel").value.trim(),mail=document.getElementById("coMail").value.trim();const note=document.getElementById("coNote").value.trim();const noteLine=note?"\n備考："+note:"";saveAddr();if(!/^\S+@\S+\.\S+$/.test(mail))return alert("メールアドレスを入力してください（必須）");if(!name||!addr||!tel)return alert("お名前・住所・電話番号を入力してください");const c=calc();const savedCard=JSON.parse(localStorage.getItem("hamaguru_card")||"null");const payMethod=(document.querySelector("input[name=pay]:checked")||{}).value||"代金引換（現金）";try{let usePt=0;if(pointsUse>0&&savedCard&&savedCard.status==="有効"){usePt=Math.min(pointsUse,c.total);const uj=await gasCall({action:"points",mode:"use",number:savedCard.num,pass:savedCard.pass,amount:usePt});if(!uj.ok)throw new Error("ポイント利用エラー："+(uj.error||""));savedCard.points=uj.points;localStorage.setItem("hamaguru_card",JSON.stringify(savedCard))}const num=newNumber();lastOrderNum=num;const finalTotal=c.total-usePt;const lines=cart.map(e=>`・${cartLabel(e)}（${PRODUCTS[e.i].shop}）${yen(cartPrice(e))}`).join("\n");await notify(`【デリバリーナウ（虎） 新規注文】\n注文番号：${num}\n${lines}\n小計 ${yen(c.sub)}／配達料 ${yen(c.fee)}／クーポン -${yen(c.disc)}／手数料 ${yen(c.svc)}／ポイント利用 -${yen(usePt)}／合計 ${yen(finalTotal)}／支払い方法：${payMethod}\nお名前：${name}\n住所：〒${zip} ${addr}\n電話：${tel}\nメール：${mail}${noteLine}`);saveHistory({num,items:cart.map(e=>({name:cartLabel(e),price:cartPrice(e),shop:PRODUCTS[e.i].shop,base:PRODUCTS[e.i].name})),total:finalTotal,date:new Date().toLocaleString("ja-JP"),ts:Date.now()});if(savedCard&&savedCard.status==="有効"){const earn=Math.floor(finalTotal*0.01);if(earn>0){try{const ej=await gasCall({action:"points",mode:"earn",number:savedCard.num,pass:savedCard.pass,amount:earn});if(ej.ok){savedCard.points=ej.points;localStorage.setItem("hamaguru_card",JSON.stringify(savedCard))}}catch(e){}}}pointsUse=0;localStorage.setItem("hamaguru_ordered","1");cart=[];saveCart();renderCart();closeCart();showConfirmedOverlay(num,finalTotal,payMethod)}catch(e){alert(e.message||"送信に失敗しました。もう一度お試しください")}}
+function updateCountNum(){const el=document.getElementById("countNum");el.textContent=confirmLeft;el.classList.remove("slide");void el.offsetWidth;el.classList.add("slide")}
+function showConfirmedOverlay(num,total,payMethod){document.getElementById("confirmTitle").textContent="注文確定";document.getElementById("confirmLead").textContent="TEAMに注文を送信済です。";document.getElementById("confirmSummary").innerHTML=`注文番号：<b>${num}</b><br>合計 <b>${yen(total)}</b><br>支払い方法：${payMethod}`;document.getElementById("confirmStatus").textContent="カウントダウンが終わると、自動で追跡画面へ移ります。";document.getElementById("confirmOverlay").classList.remove("hidden");confirmLeft=10;updateCountNum();clearInterval(confirmTimer);confirmTimer=setInterval(()=>{confirmLeft--;if(confirmLeft<0){goTrackFromConfirm()}else{updateCountNum()}},1000)}
+function closeConfirmOverlay(){clearInterval(confirmTimer);confirmTimer=null;document.getElementById("confirmOverlay").classList.add("hidden")}
+function goTrackFromConfirm(){closeConfirmOverlay();showPage("track");if(lastOrderNum){document.getElementById("trackInput").value=lastOrderNum;track()}}
+// 自由注文
+let freeRows=0;
+function addFreeRow(){if(freeRows>=12)return;freeRows++;const d=document.createElement("div");d.className="row";d.innerHTML=`<input placeholder="商品名" class="fi-name"><input placeholder="値段（円）" type="number" class="fi-price">`;document.getElementById("freeItems").appendChild(d);updFree()}
+function updFree(){document.getElementById("freeCount").textContent=`あと${12-freeRows}個追加できます（最大12個）`;document.getElementById("freeAdd").disabled=freeRows>=12}
+function showFree(){document.getElementById("freeForm").classList.remove("hidden");if(!freeRows)addFreeRow()}
+function showReq(){document.getElementById("reqForm").classList.remove("hidden")}
+async function sendRequest(){const s=document.getElementById("reqShop").value.trim();if(!s)return alert("店舗名を入力してください");await notify(`\n店舗名：${s}\nひとこと：${document.getElementById("reqMsg").value}`);alert("送信しました。ありがとうございます！")}
+async function placeFreeOrder(){if(inMaint())return alert("現在メンテナンス中です（12/6 9:00〜13:00）。注文の受付を確定することができません");if(!isOpen())return alert("現在は受付時間外です");const fzip=document.getElementById("freeZip").value;if(!zipOk(fzip))return alert("配達エリアは横浜市内のみです。郵便番号を確認してください");const shop=document.getElementById("freeShop").value.trim();const names=[...document.querySelectorAll(".fi-name")],prices=[...document.querySelectorAll(".fi-price")];const items=[];for(let k=0;k<names.length;k++){if(names[k].value.trim())items.push({name:names[k].value.trim(),price:parseInt(prices[k].value||"0",10)})}if(!shop||!items.length)return alert("店舗名と商品を入力してください");const name=document.getElementById("freeName").value.trim(),addr=document.getElementById("freeAddr").value.trim(),tel=document.getElementById("freeTel").value.trim(),fmail=document.getElementById("freeMail").value.trim();if(!/^[^^\s@]+@[^\s@]+\.[^\s@]+$/.test(fmail))return alert("メールアドレスを入力してください（必須）");if(!name||!addr||!tel)return alert("お名前・住所・電話番号を入力してください");const sub=items.reduce((a,i)=>a+i.price,0);const svc=Math.floor(sub*0.05);const num=newNumber();const lines=items.map(i=>`・${i.name} ${yen(i.price)}`).join("\n");await notify(`\n注文番号：${num}\n店舗：${shop}\n${lines}\n小計 ${yen(sub)}／手数料 ${yen(svc)}／合計 ${yen(sub+svc)}（送料は後ほど連絡）\nお名前：${name}\n住所：〒${fzip} ${addr}\n電話：${tel}\nメール：${fmail}`);saveHistory({num,items:items.map(i=>({name:i.name,price:i.price,shop})),total:sub+svc,date:new Date().toLocaleString("ja-JP"),ts:Date.now(),free:true});alert("自由注文を受け付けました。注文番号（追跡番号・数字8桁）："+num+"（送料は後ほどご連絡します）")}
+// 追跡
+
+// 配達時間予測＋キャンセル
+function fmtTime(d){return d.getHours()+":"+String(d.getMinutes()).padStart(2,"0")}
+function etaRange(a,b){const n=Date.now();return fmtTime(new Date(n+a*60000))+"〜"+fmtTime(new Date(n+b*60000))}
+function cancelledList(){return JSON.parse(localStorage.getItem("hamaguru_cancelled")||"[]")}
+function markCancelled(num){const c=cancelledList();if(!c.includes(num)){c.push(num);localStorage.setItem("hamaguru_cancelled",JSON.stringify(c))}}
+async function cancelOrder(num,auto){if(!auto&&!confirm("注文 "+num+" をキャンセルしますか？"))return;markCancelled(num);await notify(`【デリバリーナウ（虎） ${auto?"自動キャンセル（40分未確定）":"注文キャンセル"}】\n注文番号：${num}`);track(true)}
+function reorderByNum(num){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");const k=h.findIndex(o=>o.num===num);if(k>=0)reorder(k);else showPage("order")}
+function orderElapsedMin(num){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");const o=h.find(x=>x.num===num);if(!o)return null;const t=o.ts||Date.parse(o.date);if(!t||isNaN(t))return null;return (Date.now()-t)/60000}
+function etaBlock(num,st){
+  if(cancelledList().includes(num))return `<div class="eta"><div class="lbl">この注文はキャンセル済みです</div><div class="big">❌</div><div class="sub">お待たせしてすみません。もう一度注文する場合はこちらからどうぞ</div><button style="margin-top:10px" onclick="reorderByNum('${num}')">同じものを再注文</button></div>`;
+  let big,sub;
+  if(st==null){big=etaRange(30,80);sub="注文を受け付けました。確定までしばらくお待ちください"}
+  else if(st===1){big=etaRange(20,60);sub="注文が確定しました。配達員が準備中です"}
+  else if(st===2){big=etaRange(15,40);sub="配達員が商品を受け取り中です"}
+  else if(st===3){big=etaRange(0,15);sub="まもなく到着します。ドライバーは目的地に向かって配達中です"}
+  else{big="配達済み";sub="ご利用ありがとうございました"}
+  const cancelBtn=(st==null||st===1)?`<button class="sub" style="margin-top:10px" onclick="cancelOrder('${num}')">この注文をキャンセルする</button>`:"";
+  return `<div class="eta"><div class="lbl">配達時間予測</div><div class="big">${big}</div><div class="sub">${sub}</div>${cancelBtn}</div>`;
+}
+let trackTimer=null,lastTrackStatus=null;
+function track(auto){const num=document.getElementById("trackInput").value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0));const out=document.getElementById("trackResult");if(!num)return;if(!auto){lastTrackStatus=null;if(trackTimer)clearInterval(trackTimer);trackTimer=setInterval(()=>{if(currentPage==="track")track(true)},30000)}if(!/^\d{8}$/.test(num)&&!/^HG-/i.test(num)){out.textContent="注文番号は数字8桁で入力してください";return}if(!auto)out.textContent="確認中…";let done=false;const cb="hgTrackCb"+Date.now();const timer=setTimeout(()=>{if(!done){done=true;out.innerHTML=`注文 ${num}：<b>状態を取得できませんでした</b><div class="small">通信状態を確認して、もう一度お試しください。</div>`}},15000);window[cb]=function(j){if(done)return;done=true;clearTimeout(timer);delete window[cb];try{const rows=(j.table&&j.table.rows)||[];let st=null;for(const row of rows){const c0=row.c&&row.c[0];const a=c0?((c0.f!=null&&c0.f!=="")?c0.f:c0.v):"";const b=row.c&&row.c[1]?row.c[1].v:null;if(String(a).trim()===num){st=b;break}}if(st==null&&!cancelledList().includes(num)){const el=orderElapsedMin(num);if(el!=null&&el>CFG.autoCancelMin){cancelOrder(num,true);return}}const changed=auto&&lastTrackStatus!=null&&st!=null&&st!==lastTrackStatus;lastTrackStatus=st;out.innerHTML=etaBlock(num,st)+(changed?'<div class="banner start">🔔 配達状況が更新されました</div>':"")+((st!=null&&STATUSES[st])?`注文 ${num}：<b>${STATUSES[st]}</b><div class="timeline">${[1,2,3,4].map(i=>`<div class="tstep ${i<st?"done":i==st?"now":""}"><span class="dot">${i<=st?"●":"○"}</span><span>${STATUSES[i]}</span></div>`).join("")}</div>`:`注文 ${num}：<b>受付済み・状態未更新</b>`)}catch(e){out.innerHTML=`注文 ${num}：<b>状態を取得できませんでした</b>`}};const s=document.createElement("script");s.onerror=function(){if(!done){done=true;clearTimeout(timer);out.innerHTML=`注文 ${num}：<b>状態を取得できませんでした</b><div class="small">通信状態を確認して、もう一度お試しください。</div>`}};s.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json%3BresponseHandler:${cb}&headers=1&sheet=${encodeURIComponent("追跡")}&_=${Date.now()}`;document.head.appendChild(s)}
+function renderHistory(){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");document.getElementById("history").innerHTML=h.length?h.map((o,k)=>`<div class="hist"><span class="tag">${o.num}</span>${o.date}／合計 ${yen(o.total)}${o.free?"（自由注文）":""}<br>${o.items.map(i=>i.name).join("、")}<br><button class="sub" onclick="reorder(${k})">同じものを再注文</button> <button class="sub" onclick="delHist(${k})">履歴を削除</button></div>`).join(""):"<p class='small'>履歴はまだありません</p>"}
+function reorder(k){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");const o=h[k];if(!o||o.free)return alert("自由注文は再注文できません");for(const it of o.items){const idx=PRODUCTS.findIndex(p=>p.name===(it.base||it.name)&&p.shop===it.shop);if(idx>=0)cart.push({i:idx})}saveCart();openCart()}
+function delHist(k){const h=JSON.parse(localStorage.getItem("hamaguru_history")||"[]");h.splice(k,1);localStorage.setItem("hamaguru_history",JSON.stringify(h));renderHistory()}
+// 検索
+document.getElementById("searchBox").addEventListener("input",e=>{const q=e.target.value.trim();const box=document.getElementById("searchResults");const cnt=document.getElementById("searchCount");if(!q){box.innerHTML="";cnt.textContent="";return}const hits=PRODUCTS.map((p,i)=>[p,i]).filter(([p])=>p.name.includes(q)||p.cat.includes(q)||p.shop.includes(q));cnt.textContent=`「${q}」の検索結果：${hits.length}件`;box.innerHTML=hits.length?`<section class="panel">${hits.map(([p])=>itemRow(p)).join("")}</section>`:`<section class="panel">該当するメニューがありません。下の「お探しの店舗が見つからない場合」から自由注文もできます。</section>`});
+
+// とらカード（公開版：申込はDiscord通知、有効化・ログインはシート読み取りで判定。ポイントの付け外しは運営がシートで反映）
+function renderCard(){renderCardMenu();renderCardBanner()}
+async function gasCall(params){const q=new URLSearchParams(params).toString();const r=await fetch(GAS_URL+"?"+q);return await r.json()}
+function cardRec(){return JSON.parse(localStorage.getItem("hamaguru_card")||"null")}
+function pendingRec(){return JSON.parse(localStorage.getItem("hamaguru_card_pending")||"null")}
+function fmtNum(n){return String(n).replace(/(\d{4})(?=\d)/g,"$1 ")}
+function infoBlock(r){return `<div class="hist">お名前：${r.name}さん<br>カード番号：<b>${fmtNum(r.num)}</b><br>状態：${r.status==="有効"?'<b style="color:var(--green)">有効</b>':'<b style="color:var(--accent)">無効（審査中）</b>'}<br>ポイント：${r.points}pt</div>`}
+function storeCard(j,name,pass){const rec={num:String(j.number),name,pass,points:j.points,status:j.status};if(j.status==="有効"){localStorage.setItem("hamaguru_card",JSON.stringify(rec));localStorage.removeItem("hamaguru_card_pending")}else{localStorage.setItem("hamaguru_card_pending",JSON.stringify(rec))}renderCard();return rec}
+let cardScroll={},currentCardView="menu";
+function showCardView(v){cardScroll[currentCardView]=window.scrollY;currentCardView=v;for(const id of ["menu","apply","find","login","saved","pending"])document.getElementById("cardView-"+id).classList.toggle("hidden",id!==v);if(v==="menu")renderCardMenu();if(v==="saved")renderSaved();if(v==="pending")renderPending();window.scrollTo({top:cardScroll[v]!=null?cardScroll[v]:Math.max(0,document.getElementById("cardPanel").offsetTop-70)})}
+function renderCardMenu(){const sv=cardRec(),pd=pendingRec();document.getElementById("cardSavedSlot").innerHTML=sv?`<button class="menuitem" onclick="showCardView('saved')">💳 保存中のカード<span>${fmtNum(sv.num)}／${sv.points}pt</span>›</button>`:"";document.getElementById("cardPendingSlot").innerHTML=pd?`<button class="menuitem" onclick="showCardView('pending')">🕐 申込済みのカード（審査中）<span>${fmtNum(pd.num)}</span>›</button>`:""}
+function renderCardBanner(){const chip=document.getElementById("pointsChip");const sv0=cardRec();if(chip){if(sv0){chip.classList.remove("hidden");chip.innerHTML=`💳 とらカード残高：<b>${sv0.points}pt</b>（${fmtNum(sv0.num)}）`}else chip.classList.add("hidden")}const b=document.getElementById("cardBanner");if(!b)return;const sv=cardRec(),pd=pendingRec();if(sv){b.classList.add("hidden");return}b.classList.remove("hidden");b.innerHTML=pd?`🕐 とらカード審査中です。状態はカード画面で確認できます。<button class="sub" onclick="showPage('card')">カード画面へ →</button>`:`💳 とらカード申込受付中（審査制）：注文金額の1%がポイント還元されます。<button class="sub" onclick="showPage('card')">カードを申し込む →</button>`}
+async function applyCard(){const name=document.getElementById("cardName").value.trim();const pass=document.getElementById("cardPass").value.trim();const pass2=document.getElementById("cardPass2").value.trim();const box=document.getElementById("applyResult");if(!name)return alert("お名前を入力してください");if(!/^\d{4}$/.test(pass))return alert("パスワードは数字4桁で入力してください");if(pass!==pass2)return alert("パスワード（確認）が一致しません");box.textContent="申込中…";try{const j=await gasCall({action:"apply",name,pass});if(!j.ok){box.textContent=j.error||"申込できませんでした";return}const rec=storeCard(j,name,pass);box.innerHTML=`<b>申込を受け付けました！</b><br>あなたのカード番号<br><b style="font-size:22px">${fmtNum(rec.num)}</b>`+infoBlock(rec)+`<p class="small">いまは「無効（審査中）」です。運営が有効化したら、「カード番号を確認する」からそのまま使えます。</p><button class="sub" onclick="showPage('order')">注文する画面へ</button>`}catch(e){box.textContent="通信エラーです。もう一度お試しください"}}
+async function findCard(){const name=document.getElementById("findName").value.trim();const pass=document.getElementById("findPass").value.trim();const box=document.getElementById("findResult");if(!name||!/^\d{4}$/.test(pass)){box.textContent="名前と数字4桁のパスワードを入力してください";return}box.textContent="確認中…";try{const j=await gasCall({action:"find",name,pass});if(!j.ok){box.textContent=j.error||"申込が見つかりませんでした";return}const rec=storeCard(j,name,pass);box.innerHTML=(j.status==="有効"?`<b>カード番号はこちらです</b><br><b style="font-size:22px">${fmtNum(rec.num)}</b>`+infoBlock(rec)+`<p class="small">ログインしました。このスマホに保存されました。</p>`:`<b>まだ審査中です。</b>`+infoBlock(rec)+`<p class="small">申込情報はこのスマホに保存しました。「申込済みのカード」からボタン1つで状態を確認できます（パスワードの再入力は不要です）。</p>`)}catch(e){box.textContent="通信エラーです。もう一度お試しください"}}
+function checkCardStatus(){return findCard()}
+async function loginCard(){const num=document.getElementById("loginNum").value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^0-9]/g,"");const name=document.getElementById("loginName").value.trim();const pass=document.getElementById("loginPass").value.trim();const box=document.getElementById("loginResult");if(!num||!name||!/^\d{4}$/.test(pass)){box.textContent="カード番号・名前・数字4桁のパスワードを入力してください";return}box.textContent="確認中…";try{const j=await gasCall({action:"login",number:num,name,pass});if(!j.ok){box.textContent=j.error||"ログインできませんでした";return}const rec=storeCard(j,name,pass);box.innerHTML=infoBlock(rec)+`<p class="small">${j.status==="有効"?"このスマホに保存しました。":"まだ審査中です。申込情報として保存しました。"}</p>`}catch(e){box.textContent="通信エラーです。もう一度お試しください"}}
+function renderSaved(){const sv=cardRec();document.getElementById("savedInfo").innerHTML=sv?infoBlock(sv):"保存中のカードはありません"}
+async function refreshCard(){const sv=cardRec();if(!sv)return;try{const j=await gasCall({action:"find",name:sv.name,pass:sv.pass});if(j.ok){storeCard(j,sv.name,sv.pass);renderSaved()}}catch(e){}}
+let unsaveArm=false;
+function unsaveCard(){if(!unsaveArm){unsaveArm=true;document.getElementById("unsaveBtn").textContent="本当に取り消しますか？（もう一度押すと取り消し）";return}localStorage.removeItem("hamaguru_card");unsaveArm=false;document.getElementById("unsaveBtn").textContent="保存を取り消す";renderCard();showCardView("menu")}
+function renderPending(){const pd=pendingRec();document.getElementById("pendingInfo").innerHTML=pd?infoBlock(pd):"申込済みのカードはありません";document.getElementById("pendingMsg").textContent=""}
+async function checkPending(){const pd=pendingRec();if(!pd)return;const msg=document.getElementById("pendingMsg");msg.textContent="確認中…";try{const j=await gasCall({action:"find",name:pd.name,pass:pd.pass});if(!j.ok){msg.textContent=j.error||"見つかりませんでした";return}if(j.status==="有効"){storeCard(j,pd.name,pd.pass);document.getElementById("cardActivatedBanner").innerHTML="<div class='banner start'>🎉 カードが有効になりました！</div>";showCardView("menu")}else{pd.num=String(j.number);pd.points=j.points;localStorage.setItem("hamaguru_card_pending",JSON.stringify(pd));renderPending();document.getElementById("pendingMsg").textContent="まだ審査中です"}}catch(e){msg.textContent="通信エラーです"}}
+function clearPending(){localStorage.removeItem("hamaguru_card_pending");renderCard();showCardView("menu")}
+let pointsUse=0;
+function setPointsUse(){const saved=JSON.parse(localStorage.getItem("hamaguru_card")||"null");const v=parseInt(document.getElementById("pointsInput").value||"0",10);if(!saved)return;pointsUse=Math.max(0,Math.min(v,saved.points));renderCart()}
+
+// クーポン（シート「クーポン」タブ：A コード / B 対象（ALL=開いた瞬間配布） / C 割引% / D 期限）
+let COUPONS=[];let appliedCoupon=JSON.parse(localStorage.getItem("hamaguru_applied_coupon")||"null");
+function couponExpiryOk(dstr){if(!dstr)return true;const m=String(dstr).match(/(\d{4})?\/?(\d{1,2})\/(\d{1,2})/)||String(dstr).match(/(\d{1,2})月(\d{1,2})日/);if(!m)return true;const now=new Date();let y=m[1]?parseInt(m[1],10):now.getFullYear();const mo=parseInt(m[m.length-2],10),d=parseInt(m[m.length-1],10);let exp=new Date(y,mo-1,d,23,59,59);if(!m[1]&&exp<now&&now-exp>1000*60*60*24*180)exp=new Date(y+1,mo-1,d,23,59,59);return exp>=now}
+function grantedCoupons(){const g=JSON.parse(localStorage.getItem("hamaguru_coupons")||"[]");return COUPONS.filter(c=>g.includes(c.code))}
+function grantCoupon(code){const g=JSON.parse(localStorage.getItem("hamaguru_coupons")||"[]");if(!g.includes(code)){g.push(code);localStorage.setItem("hamaguru_coupons",JSON.stringify(g))}}
+function loadCoupons(){const cb="hgCpCb"+Date.now();window[cb]=function(j){delete window[cb];try{const rows=(j.table&&j.table.rows)||[];COUPONS=rows.map(r=>{const cc=r.c||[];const val=i=>{const c=cc[i];if(!c)return "";return String((c.f!=null&&c.f!=="")?c.f:c.v).trim()};return{code:val(0),target:val(1),pct:parseFloat(val(2))||0,expiry:val(3)}}).filter(c=>c.code&&c.code!=="クーポンコード"&&c.pct>0&&couponExpiryOk(c.expiry));for(const c of COUPONS)if(c.target.toUpperCase()==="ALL")grantCoupon(c.code);if(appliedCoupon&&!COUPONS.some(c=>c.code===appliedCoupon.code)){appliedCoupon=null;localStorage.removeItem("hamaguru_applied_coupon")}renderCoupons();renderCartBar()}catch(e){}};const s=document.createElement("script");s.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json%3BresponseHandler:${cb}&headers=1&sheet=${encodeURIComponent("クーポン")}&_=${Date.now()}`;document.head.appendChild(s)}
+function renderCoupons(){const box=document.getElementById("couponStrip");const g=grantedCoupons();if(!g.length){box.innerHTML="";return}box.innerHTML=`<div class="couponstrip"><b>🎟 使えるクーポン</b>`+g.map(c=>`<div class="cp"><span><b>${c.code}</b>（${c.pct}%引き${c.expiry?"／"+c.expiry+"まで":""}）</span>${appliedCoupon&&appliedCoupon.code===c.code?'<b style="color:var(--green)">適用中</b>':`<button class="sub" onclick="applyCoupon('${c.code}')">使う</button>`}</div>`).join("")+`</div>`}
+function applyCoupon(code){const c=COUPONS.find(x=>x.code===code);if(!c)return;grantCoupon(code);appliedCoupon={code:c.code,pct:c.pct};localStorage.setItem("hamaguru_applied_coupon",JSON.stringify(appliedCoupon));renderCoupons();renderCart();alert("クーポン「"+code+"」（"+c.pct+"%引き）を適用しました")}
+function applyCouponCode(){const code=document.getElementById("couponCodeInput").value.trim();if(!code)return;const c=COUPONS.find(x=>x.code===code);if(!c)return alert("そのクーポンコードは見つからないか、期限切れです");applyCoupon(code)}
+
+
+
+// トラ銀行（GASなし・スプレッドシートALL手動：申込はDiscord通知→運営がシートに手書き、確認はシートを直接読む）
+function bankRec(){return JSON.parse(localStorage.getItem("hamaguru_bank")||"null")}
+function bankPendingRec(){return JSON.parse(localStorage.getItem("hamaguru_bank_pending")||"null")}
+function bankInfoBlock(r){let cb="";if(r.cashback==="済")cb="<br>🎉 キャッシュバック済みです";else if(r.firstDeposit>=100&&r.depositDate){const due=new Date(r.depositDate).getTime()+3*86400000;const days=Math.ceil((due-Date.now())/86400000);cb=days>0?`<br>🎉 あと${days}日で${Math.floor(r.firstDeposit*0.5)}円キャッシュバック`:"<br>🎉 キャッシュバック条件を達成しています（運営が残高に反映します）"}else if(r.status==="有効")cb="<br>🎉 営業所で100円以上入金すると、3日後に50%キャッシュバック";return `<div class="hist">お名前：${r.name}さん<br>口座番号：<b>${fmtNum(r.num)}</b><br>状態：${r.status==="有効"?'<b style="color:var(--green)">有効</b>':'<b style="color:var(--accent)">'+r.status+'</b>'}<br>残高：<b>${yen(r.balance||0)}</b>${cb}</div>`}
+function storeBank(rec){if(rec.status==="有効"){localStorage.setItem("hamaguru_bank",JSON.stringify(rec));localStorage.removeItem("hamaguru_bank_pending")}else{localStorage.setItem("hamaguru_bank_pending",JSON.stringify(rec))}renderBankMenu();return rec}
+let bankScroll={},currentBankView="menu";
+function showBankView(v){bankScroll[currentBankView]=window.scrollY;currentBankView=v;for(const id of ["menu","apply","find","login","saved","pending"])document.getElementById("bankView-"+id).classList.toggle("hidden",id!==v);if(v==="menu")renderBankMenu();if(v==="saved")renderBankSaved();if(v==="pending")renderBankPending();window.scrollTo({top:bankScroll[v]!=null?bankScroll[v]:Math.max(0,document.getElementById("bankPanel").offsetTop-70)})}
+function renderBankMenu(){const sv=bankRec(),pd=bankPendingRec();const a=document.getElementById("bankSavedSlot"),b=document.getElementById("bankPendingSlot");if(a)a.innerHTML=sv?`<button class="menuitem" onclick="showBankView('saved')">🏦 保存中の口座<span>${fmtNum(sv.num)}／残高 ${yen(sv.balance||0)}</span>›</button>`:"";if(b)b.innerHTML=pd?`<button class="menuitem" onclick="showBankView('pending')">🕐 申込済みの口座（${pd.status}）<span>${fmtNum(pd.num)}</span>›</button>`:""}
+function bankFetch(cb){const name="hgBankCb"+Date.now();let done=false;const timer=setTimeout(()=>{if(!done){done=true;cb(null)}},15000);window[name]=function(j){if(done)return;done=true;clearTimeout(timer);delete window[name];try{const rows=(j.table&&j.table.rows)||[];const out=rows.map(r=>{const cc=r.c||[];const val=i=>{const c=cc[i];if(!c)return "";return String((c.f!=null&&c.f!=="")?c.f:c.v).trim()};return{num:val(0).replace(/[^0-9]/g,""),name:val(1),pass:val(4).replace(/[^0-9]/g,"").padStart(4,"0"),status:val(5),balance:parseFloat(val(6).replace(/[^0-9.]/g,""))||0,firstDeposit:parseFloat(val(9).replace(/[^0-9.]/g,""))||0,depositDate:val(10),cashback:val(11)}}).filter(r=>r.num&&r.num!=="口座番号");cb(out)}catch(e){cb(null)}};const sc=document.createElement("script");sc.onerror=function(){if(!done){done=true;cb(null)}};sc.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json%3BresponseHandler:${name}&headers=1&sheet=${encodeURIComponent("トラ銀行")}&_=${Date.now()}`;document.head.appendChild(sc)}
+function bankLookup(match,cb){bankFetch(rows=>{if(!rows)return cb(null,"通信エラーです。もう一度お試しください");const hit=rows.find(match);if(!hit)return cb(null,"口座が見つかりませんでした（運営の登録・審査が終わるまで少し待ってください）");cb(hit)})}
+async function applyBank(){const name=document.getElementById("bankName").value.trim();const age=document.getElementById("bankAge").value.trim();const addr=document.getElementById("bankAddr").value.trim();const first=document.getElementById("bankFirst").value.trim();const pass=document.getElementById("bankPass").value.trim();const pass2=document.getElementById("bankPass2").value.trim();const box=document.getElementById("bankApplyResult");if(!name)return alert("お名前を入力してください");if(!age||isNaN(Number(age)))return alert("年齢を入力してください");if(!addr)return alert("住所を入力してください");if(!first||Number(first)<50)return alert("最初のチャージは50円からです");if(!/^\d{4}$/.test(pass))return alert("パスワードは数字4桁で入力してください");if(pass!==pass2)return alert("パスワード（確認）が一致しません");let num="";do{num=String(Math.floor(1000000000+Math.random()*9000000000))}while(num[0]==="0");const rec=storeBank({num,name,pass,status:"審査中",balance:0,firstDeposit:0,depositDate:"",cashback:"未"});await notify(`【デリバリーナウ（虎） トラ銀行 口座開設申込】\n口座番号：${num}\nお名前：${name}\n年齢：${age}\n住所：${addr}\nパスワード：${pass}\n最初のチャージ希望額：${yen(Number(first))}\n※スプレッドシート「トラ銀行」タブに手動で登録してください（状態：審査中）`);box.innerHTML=`<b>申込を受け付けました！</b><br>あなたの口座番号<br><b style="font-size:22px">${fmtNum(num)}</b>`+bankInfoBlock(rec)+`<p class="small">いまは「審査中」です。審査が通って有効になったら、営業所へ現金を持ち込んで入金してください。100円以上の入金で、3日後に50%キャッシュバックされます。</p>`}
+function findBank(){const name=document.getElementById("bankFindName").value.trim();const pass=document.getElementById("bankFindPass").value.trim();const box=document.getElementById("bankFindResult");if(!name||!/^\d{4}$/.test(pass)){box.textContent="名前と数字4桁のパスワードを入力してください";return}box.textContent="確認中…";bankLookup(r=>r.name===name&&r.pass===pass,(hit,err)=>{if(!hit){box.textContent=err;return}const rec=storeBank({...hit,pass});box.innerHTML=bankInfoBlock(rec)+`<p class="small">${rec.status==="有効"?"このスマホに保存しました。":"まだ審査中です。申込情報はこのスマホに保存しました（パスワードの再入力は不要です）。"}</p>`})}
+function loginBank(){const num=document.getElementById("bankLoginNum").value.trim().replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/[^0-9]/g,"");const name=document.getElementById("bankLoginName").value.trim();const pass=document.getElementById("bankLoginPass").value.trim();const box=document.getElementById("bankLoginResult");if(!num||!name||!/^\d{4}$/.test(pass)){box.textContent="口座番号・名前・数字4桁のパスワードを入力してください";return}box.textContent="確認中…";bankLookup(r=>r.num===num,(hit,err)=>{if(!hit){box.textContent=err;return}if(hit.name!==name||hit.pass!==pass){box.textContent="名前またはパスワードが一致しません";return}const rec=storeBank({...hit,pass});box.innerHTML=bankInfoBlock(rec)+`<p class="small">${rec.status==="有効"?"このスマホに保存しました。":"まだ審査中です。申込情報として保存しました。"}</p>`})}
+function renderBankSaved(){const sv=bankRec();document.getElementById("bankSavedInfo").innerHTML=sv?bankInfoBlock(sv):"保存中の口座はありません"}
+function refreshBank(){const sv=bankRec();if(!sv)return;bankLookup(r=>r.name===sv.name&&r.pass===sv.pass,(hit,err)=>{if(hit){storeBank({...hit,pass:sv.pass});renderBankSaved()}})}
+let bankUnsaveArm=false;
+function unsaveBank(){if(!bankUnsaveArm){bankUnsaveArm=true;document.getElementById("bankUnsaveBtn").textContent="本当に取り消しますか？（もう一度押すと取り消し）";return}localStorage.removeItem("hamaguru_bank");bankUnsaveArm=false;document.getElementById("bankUnsaveBtn").textContent="保存を取り消す";renderBankMenu();showBankView("menu")}
+function renderBankPending(){const pd=bankPendingRec();document.getElementById("bankPendingInfo").innerHTML=pd?bankInfoBlock(pd):"申込済みの口座はありません";document.getElementById("bankPendingMsg").textContent=""}
+function checkBankPending(){const pd=bankPendingRec();if(!pd)return;const msg=document.getElementById("bankPendingMsg");msg.textContent="確認中…";bankLookup(r=>r.name===pd.name&&r.pass===pd.pass,(hit,err)=>{if(!hit){msg.textContent=err;return}if(hit.status==="有効"){storeBank({...hit,pass:pd.pass});document.getElementById("bankActivatedBanner").innerHTML="<div class='banner start'>🎉 口座が有効になりました！営業所で入金できます</div>";showBankView("menu")}else{storeBank({...hit,pass:pd.pass});renderBankPending();document.getElementById("bankPendingMsg").textContent="まだ審査中です"}})}
+function clearBankPending(){localStorage.removeItem("hamaguru_bank_pending");renderBankMenu();showBankView("menu")}
+
+// ページ切り替え（注文／追跡／カード／サポート）＋ブラウザの戻るボタン対応
+const PAGES={order:"注文する",track:"配達追跡",card:"カード",bank:"トラ銀行",support:"サポート"};
+let pageScroll={},currentPage="order";
+function showPage(name,push){if(!PAGES[name])name="order";pageScroll[currentPage]=window.scrollY;currentPage=name;document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));document.getElementById("page-"+name).classList.remove("hidden");["order","track","card","bank","support"].forEach(n=>{const b=document.getElementById("nav"+n.charAt(0).toUpperCase()+n.slice(1));if(b)b.classList.toggle("active",n===name);const tb=document.getElementById("tab"+n.charAt(0).toUpperCase()+n.slice(1));if(tb)tb.classList.toggle("on",n===name)});window.scrollTo({top:pageScroll[name]||0});if(push!==false){try{history.pushState({page:name},"","#"+name)}catch(e){}}}
+window.addEventListener("popstate",e=>{const n=(e.state&&e.state.page)||(location.hash||"").replace("#","")||"order";showPage(n,false)});
+// サポートボット
+function askBotQuick(q){document.getElementById("chatInput").value=q;askBot()}
+function askBot(){const inp=document.getElementById("chatInput");const q=inp.value.trim();if(!q)return;const log=document.getElementById("chatlog");log.innerHTML+=`<div class="me">${q}</div>`;let a="ご質問ありがとうございます。下の「よくある質問」もご確認ください。解決しない場合は、お問い合わせフォームから運営へ直接届きます。";if(q.includes("送料")||q.includes("配達料"))a="送料は店舗ごとに違います：ケンタッキー¥366／マクドナルド¥233／ロータス根岸¥199／ファーストキッチン¥550／すき家¥419／吉野家¥399／バーガーキング¥431。自由注文の送料は後ほどご連絡します。";else if(q.includes("届かない")||q.includes("遅い")||q.includes("違う")||q.includes("トラブル"))a="ご不便をおかけしてすみません。下のお問い合わせフォームでカテゴリ「商品・配達のトラブル」を選び、注文番号と状況をお知らせください。運営が確認します。";else if(q.includes("領収書"))a="領収書はお問い合わせフォームでカテゴリ「領収書」を選び、注文番号をお知らせください。";else if(q.includes("支払")||q.includes("払")||q.includes("PayPay")||q.includes("ペイペイ"))a="支払い方法は、代金引換（現金）・銀行振込・クレジットカード（決済リンク）・PayPay（決済案内）・ポイント＋現金から選べます。カード番号をこのサイトに入力することはありません。決済案内は注文後に運営からメールで送ります。";else if(q.includes("振込"))a="銀行振込の振込先は、注文後に運営からご連絡します。お会計では「銀行振込」を選んでください。";else if(q.includes("クーポン")||q.includes("割引"))a="クーポンは、対象ALLなら開いた瞬間に自動配布されます。コード型はカート内の入力欄から使えます。初回5%クーポンとは併用できず、大きい方の割引が適用されます。";else if(q.includes("カード")||q.includes("ポイント"))a="とらカードは「カード」ページから申込できます（審査式・数字4桁のパスワードを自分で決めます）。有効化されると注文額の1%がポイント還元され、1pt=1円で使えます。";else if(q.includes("追跡")||q.includes("届"))a="配達状況は「追跡」ページで注文番号（数字8桁）を入れると確認できます。状態は運営がシートに記入するので、反映まで少し時間がかかることがあります。";else if(q.includes("営業")||q.includes("何時"))a="営業時間は7:00〜20:00、ラスト注文は19:55です。";else if(q.includes("メンテナンス"))a="メンテナンス情報はサイト上部のお知らせバナーに表示されます。メンテナンス中は注文の受付を確定できません。";else if(q.includes("手数料"))a="サービス手数料は会計額の5%です。";else if(q.includes("エリア")||q.includes("郵便"))a="配達エリアは横浜市内です。郵便番号で判定しています。";else if(q.includes("キャンセル"))a="注文キャンセルは配達開始前まで可能です。お問い合わせフォームでカテゴリ「注文キャンセル」と注文番号をお知らせください。";log.innerHTML+=`<div class="bot">${a}</div>`;log.scrollTop=log.scrollHeight;inp.value=""}
+async function sendSupport(){const m=document.getElementById("supMsg").value.trim();if(!m)return alert("内容を入力してください");const smail=document.getElementById("supMail").value.trim();if(!/^\S+@\S+\.\S+$/.test(smail))return alert("メールアドレスを入力してください（必須）");await notify(`【デリバリーナウ（虎） お問い合わせ】\nカテゴリ：${document.getElementById("supCat").value}\n注文番号：${document.getElementById("supOrder").value}\nお名前：${document.getElementById("supName").value}\nメール：${smail}\n内容：${m}`);alert("送信しました")}
+
+// 商品データはスプレッドシート（シート1）が正。起動時に読み込み、失敗したら埋め込みデータで表示
+
+// 送料・設定はスプレッドシート管理（「送料」「設定」タブ）
+function sheetRows(tab,cbName,fn,retry){retry=retry||0;const cb=cbName+Date.now()+retry;let done=false;
+ const fail=()=>{if(done)return;done=true;if(retry<6)setTimeout(()=>sheetRows(tab,cbName,fn,retry+1),3000*(retry+1))};
+ const timer=setTimeout(fail,12000);
+ window[cb]=function(j){if(done)return;done=true;clearTimeout(timer);delete window[cb];
+  try{const rows=(j.table&&j.table.rows)||[];fn(rows.map(r=>{const cc=r.c||[];const val=i=>{const c=cc[i];if(!c||c.v==null)return "";return String(c.v).trim()};return[val(0),val(1)]}))}catch(e){}};
+ const sc=document.createElement("script");sc.onerror=fail;
+ sc.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json%3BresponseHandler:${cb}&headers=1&sheet=${encodeURIComponent(tab)}&_=${Date.now()}`;
+ document.head.appendChild(sc)}
+function loadConfig(){
+ sheetRows("送料","hgFeeCb",rows=>{const f={};for(const [shop,fee] of rows){const n=parseInt(String(fee).replace(/[^0-9]/g,""),10);if(shop&&shop!=="店舗名"&&!isNaN(n))f[shop]=n}
+  if(Object.keys(f).length){FEES=f;renderShops();renderCartBar()}});
+ sheetRows("設定","hgCfgCb",rows=>{const map={"営業開始（時）":"openHour","営業終了（時）":"closeHour","ラスト注文（分前）":"lastOrderBeforeMin","サービス料率（%）":"servicePct","初回クーポン割引（%）":"firstCouponPct","自動キャンセル（分）":"autoCancelMin","Lサイズ追加料金（円）":"lsizeFee","送料デフォルト（円）":"defaultFee"};
+  for(const [k,v] of rows){const key=map[k];const n=parseFloat(v);if(key&&!isNaN(n))CFG[key]=n}
+  renderCartBar()});
+}
+let prodRetry=0,prodRetryTimer=null;
+function prodLoadFailed(){if(PRODUCTS.length)return;const g=document.getElementById("shopGrid");
+ if(g)g.innerHTML=`<div style="text-align:center;padding:28px 12px"><div style="font-size:40px">📡</div><p style="font-weight:700;font-size:17px;margin:10px 0 4px">サーバー接続が切れました。再接続します。</p><p class="sm">自動で再接続を試みています。そのままお待ちください。</p><button class="sub" onclick="prodRetry=0;loadProductsFromSheet()">今すぐ再接続</button></div>`;
+ if(prodRetry<8){prodRetry++;clearTimeout(prodRetryTimer);prodRetryTimer=setTimeout(loadProductsFromSheet,4000*prodRetry)}}
+function loadProductsFromSheet(){const cb="hgProdCb"+Date.now();let done=false;const timer=setTimeout(()=>{if(!done){done=true;prodLoadFailed()}},12000);window[cb]=function(j){if(done)return;done=true;clearTimeout(timer);delete window[cb];try{const rows=(j.table&&j.table.rows)||[];const out=rows.map(r=>{const cc=r.c||[];const val=i=>{const c=cc[i];if(!c)return "";return String((c.f!=null&&c.f!=="")?c.f:c.v).trim()};return{name:val(0),price:parseInt(val(1).replace(/[^0-9]/g,""),10)||0,shop:val(2),cat:val(3),desc:val(4),pop:val(5)==="人気"}}).filter(p=>p.name&&p.name!=="商品名"&&p.shop&&p.price>0);if(out.length){prodRetry=0;PRODUCTS=out;cart=cart.filter(e=>e.i<PRODUCTS.length);saveCart();renderShops();renderFavs();const sc=document.getElementById("setCount");if(sc)sc.textContent="全"+PRODUCTS.filter(p=>p.cat.includes("セット")).length+"品"}}catch(e){}};const sc=document.createElement("script");sc.onerror=function(){if(!done){done=true;prodLoadFailed()}};sc.src=`https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json%3BresponseHandler:${cb}&headers=1&sheet=${encodeURIComponent("シート1")}&_=${Date.now()}`;document.head.appendChild(sc)}
+
+// 初期表示
+(function(){renderShops();renderCartBar();renderHistory();renderCard();loadCoupons();renderFavs();fillAddr();renderBankMenu();loadProductsFromSheet();loadConfig();const hp=(location.hash||"").replace("#","");if(PAGES[hp])showPage(hp,false);if(!isOpen()){document.getElementById("closedBanner").classList.remove("hidden")}if(inMaint()){document.getElementById("maintBanner126").classList.remove("hidden")}})();
+</script>
+
+<!-- MAINTENANCE FEATURE (injected) -->
+<style>
+#maintBanner{position:fixed;top:0;left:0;right:0;z-index:99980;background:#b3261e;color:#fff;text-align:center;font-weight:700;padding:10px 12px;font-size:14px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#maintOverlay,#updateOverlay{position:fixed;inset:0;z-index:99990;background:#111827;color:#f9fafb;display:none;align-items:center;justify-content:center;text-align:center;padding:24px}
+#maintOverlay .box,#updateOverlay .box{max-width:420px;width:100%}
+#maintOverlay h1{font-size:28px;margin:0 0 8px}
+#maintOverlay .sub{color:#fbbf24;font-weight:700;margin-bottom:12px}
+#maintOverlay p{color:#d1d5db;line-height:1.7;font-size:14px}
+#updateOverlay h1{font-size:24px;margin:0 0 10px}
+#updateBarWrap{background:#374151;border-radius:999px;height:14px;overflow:hidden;margin:16px 0}
+#updateBar{background:#e9a13b;height:100%;width:0%}
+#updateBtn{background:#d9432f;color:#fff;border:none;border-radius:999px;padding:12px 28px;font-size:16px;font-weight:700}
+.maintShow{display:flex !important}
+</style>
+<div id="maintBanner" style="display:none">🔧 19:20から19:30までセキュリティメンテナンスがあります</div>
+<div id="maintOverlay"><div class="box">
+<div style="font-size:52px">🔧</div>
+<h1>メンテナンス中</h1>
+<div class="sub">关闭维护 · Maintenance</div>
+<p>セキュリティメンテナンスを実施しています。<br>19:20 〜 19:30<br>終了までしばらくお待ちください。</p>
+</div></div>
+<div id="updateOverlay"><div class="box">
+<div style="font-size:52px">⬆️</div>
+<h1>アップデートがあります</h1>
+<p style="color:#d1d5db">最新バージョンへのアップデートが必要です。<br>サイズ：100MB</p>
+<div id="updateBarWrap" style="display:none"><div id="updateBar"></div></div>
+<p id="updatePct" style="color:#fbbf24;font-weight:700"></p>
+<button id="updateBtn">アップデートする</button>
+</div></div>
+<script>
+(function(){
+  var MAINT_START = new Date('2026-12-10T19:20:00+09:00').getTime();
+  var MAINT_END   = new Date('2026-12-10T19:30:00+09:00').getTime();
+  var banner=document.getElementById('maintBanner'), ov=document.getElementById('maintOverlay'), up=document.getElementById('updateOverlay');
+  function tick(){
+    var now=Date.now();
+    if(now < MAINT_START){ banner.style.display='block'; ov.classList.remove('maintShow'); }
+    else if(now < MAINT_END){ banner.style.display='none'; ov.classList.add('maintShow'); }
+    else { banner.style.display='none'; ov.classList.remove('maintShow');
+      if(!localStorage.getItem('torateam_update_20261210_done')){ up.classList.add('maintShow'); }
+    }
+  }
+  document.getElementById('updateBtn').addEventListener('click', function(){
+    var btn=this, wrap=document.getElementById('updateBarWrap'), bar=document.getElementById('updateBar'), pct=document.getElementById('updatePct');
+    btn.style.display='none'; wrap.style.display='block';
+    var loaded=0; var iv=setInterval(function(){ loaded+=Math.random()*7+3; if(loaded>=100){loaded=100;clearInterval(iv); pct.textContent='完了しました'; localStorage.setItem('torateam_update_20261210_done','1'); setTimeout(function(){ up.classList.remove('maintShow'); },800);} bar.style.width=loaded+'%'; pct.textContent='ダウンロード中… '+Math.floor(loaded)+' / 100MB'; },200);
+  });
+  tick(); setInterval(tick, 5000);
+})();
+</script>
+<!-- /MAINTENANCE FEATURE -->
+
+</body>
+</html>
