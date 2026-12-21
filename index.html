@@ -126,7 +126,9 @@ h2{font-size:19px;margin:4px 0 10px;font-family:var(--font-display);font-weight:
 </style>
 </head>
 <body>
-<header>
+<header style="position:relative">
+<button onclick="document.getElementById('noticeBox').classList.toggle('hidden')" style="position:absolute;top:8px;right:16px;background:none;border:none;font-size:24px;cursor:pointer" aria-label="お知らせ">🛎️</button>
+<div id="noticeBox" class="hidden" style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:14px;margin:8px 0"><b>お知らせ</b><p style="margin:8px 0 0">注文できないバグを修正しました。</p></div>
 <h1>デリバリーナウ（虎）</h1>
 <p>横浜のフードデリバリーサービス。配達料は店舗ごとに異なり、会計額にサービス税・手数料（5%）が加算されます。営業時間 7:00〜20:00（ラスト注文 19:55）／配達エリア：横浜市内</p>
 <div class="banner start">本日サービス開始！（ラビットタイムの後継サービス）</div>
